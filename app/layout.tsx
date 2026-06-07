@@ -1,0 +1,39 @@
+import { ReactElement } from "react";
+import { Vazirmatn } from "next/font/google";
+
+import "./globals.css";
+
+import HeaderComponent from "./components/header/HeaderComponent";
+import FooterComponent from "./components/footer/FooterComponent";
+
+const vazirmatn = Vazirmatn({
+  subsets: ["latin","arabic"],
+  display:"swap"
+});
+
+
+
+export const metadata: Metadata = {
+  title: "Doctor24",
+  description: "پلتفرم جامع جستجوی دکتر و رزرو نوبت آنلاین",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) :ReactElement{
+  return (
+    <html
+      lang="fa" dir="rtl"
+      className={vazirmatn.className}
+    >
+      <body suppressHydrationWarning>
+        <main>{children}</main>        
+        <p className="tagline">
+          نوبت دهی پزشکی، سامانه نوبت دهی اینترنتی بیمارستان و پزشکان
+        </p>
+        </body>
+    </html>
+  );
+}
