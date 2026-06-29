@@ -1,7 +1,8 @@
 import { ReactElement } from "react";
 import { Vazirmatn } from "next/font/google";
-
+// import '@fontsource/vazirmatn'
 import "./globals.css";
+import '@/styles/typography.css'
 
 import HeaderComponent from "./components/header/HeaderComponent";
 import FooterComponent from "./components/footer/FooterComponent";
@@ -29,10 +30,12 @@ export default function RootLayout({
       className={vazirmatn.className}
     >
       <body suppressHydrationWarning>
+        <HeaderComponent/>
         <main>{children}</main>        
         <p className="tagline">
           نوبت دهی پزشکی، سامانه نوبت دهی اینترنتی بیمارستان و پزشکان
         </p>
+        <FooterComponent/>  
         </body>
     </html>
   );
